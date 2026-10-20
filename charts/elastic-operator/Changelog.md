@@ -2,6 +2,15 @@
 
 All notable changes to this chart will be documented in this file.
 
+## [9.5.9] - 2026-12-01
+
+### Changed
+- Extended the default ILM policies: `external-secrets*`, `otc-exporter*`, `postgres-init*`, `trivy*` and `vulnerability-checks*` are added to the `medium` policy (90 days retention)
+
+> **Note:** for an upgrade guide, refer to [UPGRADE.md](UPGRADE.md)
+
+[9.5.9]: https://github.com/iits-consulting/charts/compare/elastic-operator-9.5.8...elastic-operator-9.5.9
+
 ## [9.5.8] - 2026-11-20
 
 ### Added
