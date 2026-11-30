@@ -25,7 +25,7 @@ metadata:
       Images matching `imagesAndPublicKeyPairs` must be signed with the configured cosign key.
 spec:
   validationActions:
-    - Deny
+    {{- toYaml (.validationActions | default (list "Deny")) | nindent 4 }}
   failurePolicy: {{ include "kyverno.failurePolicy" . }}
   webhookConfiguration:
     timeoutSeconds: {{ .timeoutSeconds }}
@@ -62,21 +62,27 @@ spec:
     verifyDigest: true
   attestors:
     {{- range $i, $pair := $pairs }}
-    - name: key{{ $i }}
+    {{- range $j, $key := (include "kyverno.signatureKeys" $pair | fromYamlArray) }}
+    - name: {{ include "kyverno.signatureAttestorName" (list $pair $i $j) }}
       cosign:
         key:
           data: |-
-            {{- $pair.key | nindent 12 }}
+            {{- $key | nindent 12 }}
         ctlog:
           insecureIgnoreTlog: {{ ne (toString $pair.ignoreTransparencyLog) "false" }}
     {{- end }}
+    {{- end }}
   validations:
     {{- range $i, $pair := $pairs }}
+    {{- $checks := list }}
+    {{- range $j, $key := (include "kyverno.signatureKeys" $pair | fromYamlArray) }}
+    {{- $checks = append $checks (printf "verifyImageSignatures(image, [attestors.%s]) > 0" (include "kyverno.signatureAttestorName" (list $pair $i $j))) }}
+    {{- end }}
     - expression: >-
         (images.containers + images.initContainers + images.ephemeralContainers)
         .filter(image, image.matches(r'{{ include "kyverno.globToRegex" (list $pair.image) }}'))
-        .all(image, verifyImageSignatures(image, [attestors.key{{ $i }}]) > 0)
-      message: {{ printf "Images matching %s must be signed with the configured cosign key" $pair.image | quote }}
+        .all(image, {{ join " || " $checks }})
+      message: {{ printf "Images matching %s must be signed with one of the configured cosign keys" $pair.image | quote }}
     {{- end }}
   {{- end -}}
 {{- end }}

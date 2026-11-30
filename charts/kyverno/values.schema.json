@@ -278,6 +278,19 @@
         "failurePolicy": {
           "$ref": "#/definitions/failurePolicy"
         },
+        "validationActions": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "Deny",
+              "Audit",
+              "Warn"
+            ]
+          }
+        },
         "excludeNamespaces": {
           "$ref": "#/definitions/nameList"
         },
@@ -289,8 +302,7 @@
           "items": {
             "type": "object",
             "required": [
-              "image",
-              "key"
+              "image"
             ],
             "properties": {
               "image": {
@@ -300,6 +312,14 @@
               "key": {
                 "type": "string",
                 "minLength": 1
+              },
+              "keys": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
               },
               "pullSecret": {
                 "type": [
@@ -314,7 +334,19 @@
                 ]
               }
             },
-            "additionalProperties": false
+            "additionalProperties": false,
+            "oneOf": [
+              {
+                "required": [
+                  "key"
+                ]
+              },
+              {
+                "required": [
+                  "keys"
+                ]
+              }
+            ]
           }
         }
       },
