@@ -17,6 +17,8 @@ and this chart adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.h
 - `validationAction` for `disallowEmptyIngressHost`
 - `replaceImageRegistry.excludeNamespaces` and `disallowEmptyIngressHost.excludeIngresses`. `excludeNamespaces` and `excludeRegistries` take wildcards (`*`, `?`)
 - `replaceImageRegistry.keepRepositoryPath` (default `true`)
+- `disallowUnsignedImages.validationActions` (default `Deny`), `Audit` rolls the signature check out on a cluster without blocking Pods
+- `disallowUnsignedImages.imagesAndPublicKeyPairs[].keys`: several public keys per image pattern, a signature by any one of them is enough (key rotation, shared and per-customer keys)
 - `autoInjectDockerPullSecrets.excludeNamespaces` (default `kube-system`, `kube-public`, `kube-node-lease`)
 - `autoInjectDockerPullSecrets.injectOnly`: pull secrets that are only added to Pods, not cloned, for example created per namespace by an External Secrets `ClusterExternalSecret`
 - `namespaces` (wildcards) on every `autoInjectDockerPullSecrets` entry, limits clone and injection to these namespaces

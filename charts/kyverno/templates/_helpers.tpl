@@ -147,3 +147,25 @@ app.kubernetes.io/instance: {{ .Release.Name }}
 app.kubernetes.io/part-of: kyverno
 helm.sh/chart: {{ printf "%s-%s" .Chart.Name .Chart.Version | replace "+" "_" | trunc 63 | trimSuffix "-" }}
 {{- end }}
+
+{{/*
+Public keys of one disallowUnsignedImages pair as a YAML list: `keys` when set, else the single `key`.
+Several keys are ORed, so an image signed with any of them passes (key rotation, shared and per-customer keys).
+*/}}
+{{- define "kyverno.signatureKeys" -}}
+{{- if .keys -}}
+{{- toYaml .keys -}}
+{{- else if .key -}}
+{{- toYaml (list .key) -}}
+{{- else -}}
+{{- fail (printf "disallowUnsignedImages: pair %s needs key or keys" .image) -}}
+{{- end -}}
+{{- end -}}
+
+{{/*
+Attestor name for key j of pair i. A single `key` keeps the name key<i>, a `keys` list uses key<i>k<j>.
+*/}}
+{{- define "kyverno.signatureAttestorName" -}}
+{{- $pair := index . 0 -}}{{- $i := index . 1 -}}{{- $j := index . 2 -}}
+{{- if $pair.keys -}}key{{ $i }}k{{ $j }}{{- else -}}key{{ $i }}{{- end -}}
+{{- end -}}

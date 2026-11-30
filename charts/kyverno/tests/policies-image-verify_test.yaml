@@ -68,3 +68,39 @@ tests:
     asserts:
       - failedTemplate:
           errorPattern: imagesAndPublicKeyPairs must not be empty
+
+  - it: denies by default and takes validationActions from the values
+    asserts:
+      - equal: {path: spec.validationActions, value: [Deny]}
+
+  - it: switches to audit mode
+    set:
+      disallowUnsignedImages.validationActions: [Audit]
+    asserts:
+      - equal: {path: spec.validationActions, value: [Audit]}
+
+  - it: accepts a signature by any one of several keys of a pair
+    set:
+      disallowUnsignedImages.imagesAndPublicKeyPairs:
+        - {image: "a.io/*", keys: ["KEY-SHARED", "KEY-CUSTOMER"]}
+        - {image: "b.io/*", key: "KEY-B"}
+    asserts:
+      - equal: {path: "spec.attestors[0].name", value: key0k0}
+      - equal: {path: "spec.attestors[0].cosign.key.data", value: KEY-SHARED}
+      - equal: {path: "spec.attestors[1].name", value: key0k1}
+      - equal: {path: "spec.attestors[1].cosign.key.data", value: KEY-CUSTOMER}
+      - equal: {path: "spec.attestors[2].name", value: key1}
+      - lengthEqual: {path: spec.validations, count: 2}
+      - matchRegex:
+          path: "spec.validations[0].expression"
+          pattern: 'verifyImageSignatures\(image, \[attestors\.key0k0\]\) > 0 \|\| verifyImageSignatures\(image, \[attestors\.key0k1\]\) > 0\)'
+      - matchRegex:
+          path: "spec.validations[1].expression"
+          pattern: 'all\(image, verifyImageSignatures\(image, \[attestors\.key1\]\) > 0\)'
+
+  - it: rejects a pair with both key and keys
+    set:
+      disallowUnsignedImages.imagesAndPublicKeyPairs:
+        - {image: "a.io/*", key: "KEY-A", keys: ["KEY-B"]}
+    asserts:
+      - failedTemplate: {}
