@@ -6,7 +6,6 @@
 
 - Major version bump without functional changes. No changes to templates or values; the rendered manifests are identical to the previous version.
 - Reason: break the link between this chart's version and the versions of its upstream/dependent charts, so the version break is clearly visible. From now on, this chart's version moves independently.
-- No migrations necessary, see [UPGRADE.md](UPGRADE.md).
 
 ### 0.5.1
 
