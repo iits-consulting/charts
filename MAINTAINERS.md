@@ -1,42 +1,39 @@
 # Maintainers
 
-Every chart in [`charts/`](charts) has a responsible squad. The responsible squad:
+Every chart in [`charts/`](charts) has maintainers. The maintainers of a chart:
 
-- reviews and approves pull requests for its charts
-- keeps its charts and their dependencies up to date
-- decides on breaking changes and major version bumps of its charts
-- is the first point of contact for issues concerning its charts
+- review and approve pull requests for the chart
+- keep the chart and its dependencies up to date
+- decide on breaking changes and major version bumps of the chart
+- are the first point of contact for issues concerning the chart
 
-The squads are not yet modelled as GitHub teams, so the rules in [`.github/CODEOWNERS`](.github/CODEOWNERS)
-are still commented out and squads cannot be mentioned or requested as reviewers directly. Until then, name the responsible squad in the description of
-your pull request or issue and reach out to its members directly.
+Reviews are requested from the maintainers automatically through [`.github/CODEOWNERS`](.github/CODEOWNERS).
 
-| Chart                                                      | Responsible squad |
-|------------------------------------------------------------|-------------------|
-| [akhq](charts/akhq)                                        | _unassigned_      |
-| [argocd](charts/argocd)                                    | Squad 3           |
-| [argocd-apps](charts/argocd-apps)                          | Squad 3           |
-| [argocd-oidc](charts/argocd-oidc)                          | Squad 3           |
-| [cce-storage-classes](charts/cce-storage-classes)          | Squad 3           |
-| [cert-manager](charts/cert-manager)                        | Squad 1           |
-| [common](charts/common)                                    | Squad 2           |
-| [elastalert](charts/elastalert)                            | Squad 2           |
-| [elastic-operator](charts/elastic-operator)                | Squad 2           |
-| [ext-postgres-operator](charts/ext-postgres-operator)      | _unassigned_      |
-| [iits-admin-dashboard](charts/iits-admin-dashboard)        | Squad 2           |
-| [kafka](charts/kafka)                                      | _unassigned_      |
-| [kasm](charts/kasm)                                        | _unassigned_      |
-| [keycloakx](charts/keycloakx)                              | Squad 2           |
-| [kumoops-admin-dashboard](charts/kumoops-admin-dashboard)  | _unassigned_      |
-| [kyverno](charts/kyverno)                                  | Squad 3           |
-| [oidc-forward-auth](charts/oidc-forward-auth)              | Squad 1           |
-| [prometheus-stack](charts/prometheus-stack)                | Squad 1           |
-| [tcp-proxy](charts/tcp-proxy)                              | _unassigned_      |
-| [traefik](charts/traefik)                                  | Squad 1           |
-| [vulnerability-checks](charts/vulnerability-checks)        | Squad 2           |
-| vault-stack                                                | Squad 3           |
+| Chart | Maintainers |
+|-------|-------------|
+| [akhq](charts/akhq) | _unassigned_ |
+| [argocd](charts/argocd) | @t0ms3n, @hoeftale, @EhmJa |
+| [argocd-apps](charts/argocd-apps) | @t0ms3n, @hoeftale, @EhmJa |
+| [argocd-oidc](charts/argocd-oidc) | @t0ms3n, @hoeftale, @EhmJa |
+| [cce-storage-classes](charts/cce-storage-classes) | @t0ms3n, @hoeftale, @EhmJa |
+| [cert-manager](charts/cert-manager) | @raslen-iits, @lampe2124, @martinclaus1 |
+| [common](charts/common) | @mattef92, @AHa-iits |
+| [elastalert](charts/elastalert) | @mattef92, @AHa-iits |
+| [elastic-operator](charts/elastic-operator) | @mattef92, @AHa-iits |
+| [ext-postgres-operator](charts/ext-postgres-operator) | _unassigned_ |
+| [iits-admin-dashboard](charts/iits-admin-dashboard) | @mattef92, @AHa-iits |
+| [kafka](charts/kafka) | _unassigned_ |
+| [kasm](charts/kasm) | _unassigned_ |
+| [keycloakx](charts/keycloakx) | @mattef92, @AHa-iits |
+| [kumoops-admin-dashboard](charts/kumoops-admin-dashboard) | _unassigned_ |
+| [kyverno](charts/kyverno) | @t0ms3n, @hoeftale, @EhmJa |
+| [oidc-forward-auth](charts/oidc-forward-auth) | @raslen-iits, @lampe2124, @martinclaus1 |
+| [prometheus-stack](charts/prometheus-stack) | @raslen-iits, @lampe2124, @martinclaus1 |
+| [tcp-proxy](charts/tcp-proxy) | _unassigned_ |
+| [traefik](charts/traefik) | @raslen-iits, @lampe2124, @martinclaus1 |
+| [vulnerability-checks](charts/vulnerability-checks) | @mattef92, @AHa-iits |
 
-Charts marked _unassigned_ have no responsible squad. Changes to them are welcome, but expect slower reviews.
-If your squad relies on one of them, consider taking over ownership.
+Charts marked _unassigned_ have no maintainers. Changes to them are welcome, but expect slower reviews.
+If you rely on one of them, consider becoming a maintainer.
 
-When you add a new chart, add it to this table together with its responsible squad.
+When you add a new chart, add it to this table and to [`.github/CODEOWNERS`](.github/CODEOWNERS).

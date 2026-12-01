@@ -24,4 +24,4 @@ The app-version is not regulated and can be used, when it has a positive benefit
 
 ## Chart ownership
 
-Each chart has a responsible squad, see [MAINTAINERS.md](MAINTAINERS.md).
+Each chart has maintainers, see [MAINTAINERS.md](MAINTAINERS.md).
