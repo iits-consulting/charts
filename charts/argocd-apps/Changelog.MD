@@ -2,6 +2,10 @@
 
 ## Chart Versions
 
+### 2.1.1
+- Fix `projects.<name>.serverSideApply`: only `true` or `"true"` (case-insensitive) adds the sync option `ServerSideApply=true`. Before, any non-empty string, including `"false"` as shown in the `values.yaml` example, enabled it. Projects that set `serverSideApply: "false"` now sync with client-side apply
+- `values.yaml` example shows `serverSideApply` as a boolean
+
 ### 2.1.0
 - Add possibility to limit a project to specific namespaces
 

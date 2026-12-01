@@ -13,7 +13,7 @@ spec:
       allowEmpty: true
     syncOptions:
       - CreateNamespace=true
-      {{- if $project.serverSideApply}}
+      {{- if eq (toString $project.serverSideApply | lower) "true" }}
       - ServerSideApply=true
       {{- end}}
   destination:

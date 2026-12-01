@@ -1,0 +1,76 @@
+suite: serverSideApply sync option
+templates:
+  - application.yaml
+set:
+  projects.p.git.repoUrl: https://example.com/repo.git
+
+tests:
+  - it: adds ServerSideApply=true for boolean true
+    set:
+      projects.p.serverSideApply: true
+    asserts:
+      - equal:
+          path: spec.syncPolicy.syncOptions
+          value: [CreateNamespace=true, ServerSideApply=true]
+
+  - it: adds ServerSideApply=true for string "true"
+    set:
+      projects.p.serverSideApply: "true"
+    asserts:
+      - equal:
+          path: spec.syncPolicy.syncOptions
+          value: [CreateNamespace=true, ServerSideApply=true]
+
+  - it: adds ServerSideApply=true for string "True"
+    set:
+      projects.p.serverSideApply: "True"
+    asserts:
+      - equal:
+          path: spec.syncPolicy.syncOptions
+          value: [CreateNamespace=true, ServerSideApply=true]
+
+  - it: omits ServerSideApply for boolean false
+    set:
+      projects.p.serverSideApply: false
+    asserts:
+      - equal:
+          path: spec.syncPolicy.syncOptions
+          value: [CreateNamespace=true]
+
+  - it: omits ServerSideApply for string "false"
+    set:
+      projects.p.serverSideApply: "false"
+    asserts:
+      - equal:
+          path: spec.syncPolicy.syncOptions
+          value: [CreateNamespace=true]
+
+  - it: omits ServerSideApply for string "FALSE"
+    set:
+      projects.p.serverSideApply: "FALSE"
+    asserts:
+      - equal:
+          path: spec.syncPolicy.syncOptions
+          value: [CreateNamespace=true]
+
+  - it: omits ServerSideApply for an empty string
+    set:
+      projects.p.serverSideApply: ""
+    asserts:
+      - equal:
+          path: spec.syncPolicy.syncOptions
+          value: [CreateNamespace=true]
+
+  - it: omits ServerSideApply for null
+    set:
+      projects.p.serverSideApply: null
+    asserts:
+      - equal:
+          path: spec.syncPolicy.syncOptions
+          value: [CreateNamespace=true]
+
+  - it: omits ServerSideApply when not set
+    asserts:
+      - equal:
+          path: spec.syncPolicy.syncOptions
+          value: [CreateNamespace=true]
