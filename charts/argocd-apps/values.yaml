@@ -16,7 +16,7 @@ projects: {}
 #       # projectValues:
 #       #   stage: ""
 #     # defaults to false
-#     serverSideApply: "false"
+#     serverSideApply: false
 #     # information about the git repo which should be bootstrapped
 #     git:
 #       secretType: plain # Options: plain or externalSecret, default is plain for backwards compatibility
