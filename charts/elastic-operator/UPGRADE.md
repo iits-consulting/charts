@@ -1,3 +1,8 @@
+# Upgrade to Version 10.0.0
+
+- No changes required
+- Hint: this major version only makes the version break visible; the chart version is no longer tied to the Elastic stack / ECK operator version. Templates and values are unchanged
+
 # Upgrade to Version 9.5.8
 
 - No changes required

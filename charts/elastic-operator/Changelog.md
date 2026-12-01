@@ -2,6 +2,19 @@
 
 All notable changes to this chart will be documented in this file.
 
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
+and this chart adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [10.0.0] - 2026-12-01
+
+### Changed
+- Major version bump without functional changes. No changes to templates or values; the rendered manifests are identical to the previous version.
+- Reason: break the link between this chart's version and the versions of its upstream/dependent charts, so the version break is clearly visible. From now on, this chart's version moves independently.
+
+> **Note:** for an upgrade guide, refer to [UPGRADE.md](UPGRADE.md)
+
+[10.0.0]: https://github.com/iits-consulting/charts/compare/elastic-operator-9.5.8...elastic-operator-10.0.0
+
 ## [9.5.8] - 2026-11-20
 
 ### Added
@@ -84,7 +97,7 @@ All notable changes to this chart will be documented in this file.
 
 [9.4.0]: https://github.com/iits-consulting/charts/compare/elastic-operator-9.3.7...elastic-operator-9.4.0
 
-### [9.3.7] - 2026-08-11
+## [9.3.7] - 2026-08-11
 
 ### Changed
 - elastic stack (appVersion) to version 9.3.7
