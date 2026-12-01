@@ -50,7 +50,8 @@ Read, don't assume:
   like "generated from X, do not edit in place" is the tell). These need special handling
   (§5) since they don't get the dependency's own bug fixes and schema evolution for free.
 - Existing `CHANGELOG.md`/`UPGRADE.md`-equivalent docs — read their format and tone before
-  writing new entries; match the established convention rather than inventing a new one.
+  writing new entries. Changelog layout follows the Keep a Changelog rule in the repo's
+  `AGENTS.md` (Code style); for `UPGRADE.md`, match the established convention.
 
 ## 2. Pull the real old and new chart sources locally
 

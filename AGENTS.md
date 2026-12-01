@@ -16,6 +16,7 @@ This charts project is about wrapper charts being used. These are needed due to 
 
 ## Code style
 - helm best practices - https://helm.sh/docs/chart_best_practices/
+- Changelog entries follow [Keep a Changelog 1.0.0](https://keepachangelog.com/en/1.0.0/): `## [x.y.z] - YYYY-MM-DD`, typed sections (`### Added|Changed|Deprecated|Removed|Fixed|Security`), and a compare link `[x.y.z]: https://github.com/iits-consulting/charts/compare/<chart>-<prev>...<chart>-<x.y.z>`. When you touch a chart whose changelog does not follow this layout yet (e.g. the legacy `## Chart Versions` layout), convert the whole file in the same change: add the Keep a Changelog intro and rewrite every old entry, keeping its content. Undated entries take the date of their git tag (`git log -1 --format=%cs <chart>-<version>`). A chart without a changelog gets a new `Changelog.md` in this layout. CI fails a chart change without a `Chart.yaml` version bump, so do the conversion in a PR that bumps the version anyway.
 
 ## Workflow
 - Always lint and template before completing changes
