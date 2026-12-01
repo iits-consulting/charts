@@ -1,0 +1,21 @@
+# Code owners per chart, see MAINTAINERS.md.
+# https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+#
+# Code owners need write access to this repository.
+# Charts without an entry are unassigned and have no code owner.
+
+/charts/argocd/                   @t0ms3n @hoeftale @EhmJa
+/charts/argocd-apps/              @t0ms3n @hoeftale @EhmJa
+/charts/argocd-oidc/              @t0ms3n @hoeftale @EhmJa
+/charts/cce-storage-classes/      @t0ms3n @hoeftale @EhmJa
+/charts/cert-manager/             @raslen-iits @lampe2124 @martinclaus1
+/charts/common/                   @mattef92 @AHa-iits
+/charts/elastalert/               @mattef92 @AHa-iits
+/charts/elastic-operator/         @mattef92 @AHa-iits
+/charts/iits-admin-dashboard/     @mattef92 @AHa-iits
+/charts/keycloakx/                @mattef92 @AHa-iits
+/charts/kyverno/                  @t0ms3n @hoeftale @EhmJa
+/charts/oidc-forward-auth/        @raslen-iits @lampe2124 @martinclaus1
+/charts/prometheus-stack/         @raslen-iits @lampe2124 @martinclaus1
+/charts/traefik/                  @raslen-iits @lampe2124 @martinclaus1
+/charts/vulnerability-checks/     @mattef92 @AHa-iits
