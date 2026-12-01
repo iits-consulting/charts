@@ -1,3 +1,8 @@
+# Upgrade to Version 9.5.9
+
+- No changes required
+- Hint: indices matching `external-secrets*`, `otc-exporter*`, `postgres-init*`, `trivy*` and `vulnerability-checks*` now get the `medium` ILM policy (cold after 32d, deleted after 90d). If you override `ilm.policies.medium.indexPatterns`, add them there yourself if wanted
+
 # Upgrade to Version 9.5.8
 
 - No changes required
