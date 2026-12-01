@@ -2,6 +2,16 @@
 
 All notable changes to this chart will be documented in this file.
 
+## [10.0.0] - 2026-12-01
+
+### Changed
+- Major version bump without functional changes. No changes to templates or values; the rendered manifests are identical to the previous version.
+- Reason: break the link between this chart's version and the versions of its upstream/dependent charts, so the version break is clearly visible. From now on, this chart's version moves independently.
+
+> **Note:** for an upgrade guide, refer to [UPGRADE.md](UPGRADE.md)
+
+[10.0.0]: https://github.com/iits-consulting/charts/compare/elastic-operator-9.5.8...elastic-operator-10.0.0
+
 ## [9.5.8] - 2026-11-20
 
 ### Added

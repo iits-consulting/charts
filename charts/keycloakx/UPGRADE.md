@@ -2,6 +2,11 @@
 
 Descriptions on actions needed, when upgrading within our chart defaults to the mentioned verions
 
+## 8.0.0
+
+ - No changes needed
+ - Hint: this major version only makes the version break visible; the chart version is no longer tied to the upstream keycloakx chart version. Templates and values are unchanged
+
 ## 7.3.1
 
  - Restart the Keycloak pods after `helm upgrade` (`kubectl rollout restart statefulset/<name>`). The flag is set via the `-env` ConfigMap, which does not trigger a restart on its own.

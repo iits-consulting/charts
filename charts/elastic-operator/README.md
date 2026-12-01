@@ -1,6 +1,6 @@
 # elastic-operator
 
-![Version: 9.5.8](https://img.shields.io/badge/Version-9.5.8-informational?style=flat-square) ![AppVersion: 9.5.6](https://img.shields.io/badge/AppVersion-9.5.6-informational?style=flat-square)
+![Version: 10.0.0](https://img.shields.io/badge/Version-10.0.0-informational?style=flat-square) ![AppVersion: 9.5.6](https://img.shields.io/badge/AppVersion-9.5.6-informational?style=flat-square)
 
 Elasticsearch + filebeat + kibana with default common used indexes and Index Lifecycle Management.
 It comes also with a backup functionality. This is the version using ECK-operator to deploy and monitor the stack.
