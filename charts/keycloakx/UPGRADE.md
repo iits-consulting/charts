@@ -2,6 +2,16 @@
 
 Descriptions on actions needed, when upgrading within our chart defaults to the mentioned verions
 
+> [!CAUTION]
+> Before you do a chart upgrade that changes the Keycloak app minor or major version, scale the StatefulSet to 0 before upgrading.
+> See [the Keycloakx 'Upgrading' section](https://github.com/codecentric/helm-charts/blob/keycloakx-7.4.0/charts/keycloakx/README.md#upgrading) for details.
+
+## 7.4.0
+
+- `allowAdminRoleMapping` on IdP must be explicitly set to `true` so that their mappers can still assign groups that grant administrative roles
+- Keycloak TF provider v5.11.0 or higher must be used to still be able to access realm-management client
+- Backup the Keycloak database, otherwise rollback to Keycloak below 7.4.0 won't be possible
+
 ## 7.3.1
 
  - Restart the Keycloak pods after `helm upgrade` (`kubectl rollout restart statefulset/<name>`). The flag is set via the `-env` ConfigMap, which does not trigger a restart on its own.
@@ -14,4 +24,4 @@ Descriptions on actions needed, when upgrading within our chart defaults to the 
 
 ## to 7.3.0
 
- - Deprecation warnings about `WebAuthn policy option 'requireResidentKey'` and `identity-brokering-api:v1, twitter-broker:v1` (coming from 7.1.8, can be ignored in our standard setups)
+- Deprecation warnings about `WebAuthn policy option 'requireResidentKey'` and `identity-brokering-api:v1, twitter-broker:v1` (coming from 7.1.8, can be ignored in our standard setups)
