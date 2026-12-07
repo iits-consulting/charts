@@ -2,6 +2,9 @@
 
 ## Chart Versions
 
+### 92.9.1
+- Fix the blackbox-exporter Deployment under Helm 4 (e.g. Argo CD 3.5): `strategy` is now `RollingUpdate` with `maxSurge: 0` and `maxUnavailable: 1` instead of `Recreate` with `rollingUpdate: null`. Helm 4 ignores that null unless the user values contain `blackboxExporter`, renders `Recreate` together with the subchart's `rollingUpdate` defaults, and the API server rejects the Deployment.
+
 ### 92.9.0
 - Remove default alertrule for container restarts
 - Increase version of `kube-prometheus-stack` to 92.9.0 (Prometheus v3.13.2 → v3.15.0, Alertmanager v0.33.1 → v0.34.1, prometheus-operator v0.93.0 → v0.94.1, Grafana 13.1.3 → 13.2.4)
