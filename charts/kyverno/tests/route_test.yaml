@@ -4,6 +4,7 @@ templates:
   - templates/route/middleware-stripprefix.yaml
   - templates/validation.yaml
 set:
+  ingress.enabled: true
   ingress.host: test.example.com
 
 tests:

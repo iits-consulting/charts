@@ -12,7 +12,7 @@ and this chart adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.h
 ### Added
 
 - `values.schema.json`: unknown keys of a policy block, wrong types and invalid `validationAction` or `failurePolicy` fail at lint and install time
-- Opt-in policies `disallowLatestTag`, `restrictIngressWildcard` and `requireIngressHttps` (`enabled: false`, `validationAction: Audit`)
+- Opt-in policies `disallowLatestTag`, `restrictIngressWildcard` and `requireIngressHttps` (`enabled: false`, `validationAction: Audit`). `disallowLatestTag` also checks Deployments, DaemonSets, StatefulSets, Jobs and CronJobs
 - `failurePolicy` (`Fail` or `Ignore`) for every policy
 - `validationAction` for `disallowEmptyIngressHost`
 - `replaceImageRegistry.excludeNamespaces` and `disallowEmptyIngressHost.excludeIngresses`. `excludeNamespaces` and `excludeRegistries` take wildcards (`*`, `?`)
@@ -40,7 +40,7 @@ and this chart adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.h
 - `enforceSecurityContext` no longer sets a fixed UID and GID 1001, `runAsUser`, `runAsGroup` and `readOnlyRootFilesystem` are opt-in values. Containers that only set `capabilities.add` get `drop: [ALL]`
 - `prependCustomImageRegistry` and `replaceImageRegistry` must not both be enabled
 - `disallowUnsignedImages`: `ignoreTransparencyLog: false` is honored, `timeoutSeconds` is an integer, `imagesAndPublicKeyPairs` must not be empty
-- Ingress and Traefik Middleware are skipped when `policy-reporter.install` or `policy-reporter.ui.enabled` is false, `ingress.host` is required
+- `ingress.enabled` defaults to `false`. Ingress and Traefik Middleware are skipped when `policy-reporter.install` or `policy-reporter.ui.enabled` is false, `ingress.host` is required when enabled
 
 ### Removed
 
