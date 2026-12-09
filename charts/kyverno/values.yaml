@@ -192,7 +192,9 @@ disallowUnsignedImages:
   # signatures, so keep the patterns disjoint. `pullSecret` names a Secret of the Kyverno namespace for private
   # registries. `ignoreTransparencyLog` defaults to true (no Rekor entry, as with `cosign sign --key --tlog-upload=false`),
   # set it to false for signatures uploaded to a transparency log. The policy is always enforced (no Audit mode) and
-  # writes no PolicyReport results.
+  # writes no PolicyReport results. With `prependCustomImageRegistry` or `replaceImageRegistry` the image may be checked
+  # after it was rewritten, so a pattern must also match the rewritten reference (or use `*`), otherwise the image is
+  # not verified.
   imagesAndPublicKeyPairs:
     - image: "*"
       #pullSecret:
@@ -399,7 +401,8 @@ requireIngressHttps:
 
 
 ingress:
-  enabled: true
+  # -- Expose the policy-reporter UI, requires `host`
+  enabled: false
   annotations:
     traefik.ingress.kubernetes.io/router.entrypoints: websecure
     traefik.ingress.kubernetes.io/router.tls: "true"
