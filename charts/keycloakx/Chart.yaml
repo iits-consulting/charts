@@ -9,3 +9,4 @@ dependencies:
     repository: https://charts.iits.tech
     version: 0.4.0
 version: 7.3.2
+appVersion: 26.7.2
