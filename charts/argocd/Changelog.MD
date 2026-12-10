@@ -2,6 +2,22 @@
 
 ## Chart Versions
 
+### 21.3.0
+- Bump `argo-cd` chart 10.3.3 → 10.20.2 and AppVersion to 3.6.3 (Argo CD v3.5.1 → v3.6.3)
+- Helm release names (`spec.source.helm.releaseName`) are passed to Helm literally; manifest generation fails for an Application whose release name is not a valid Helm release name or uses template syntax
+- `argocd-repo-server` no longer mounts a service account token
+- Kyverno `Policy` resources report `Degraded` when `Ready=False`, and Kyverno `DeletingPolicy` resources can become `Healthy`
+- Redis image of `redis-ha` changes from `8.2.3-alpine` to `8.6.4-alpine` (`redis-ha` chart stays at 4.38.0); HAProxy image unchanged
+- Applications with the sync option `ServerSideApply=true` are now diffed with Server-Side Diff, which also runs validating admission webhooks (e.g. Kyverno `Enforce` policies) during the diff
+- All Argo CD workloads now set a pod-level `securityContext.seccompProfile.type: RuntimeDefault`; containers already used `RuntimeDefault`, so the effective seccomp profile does not change
+- `helm.sh/chart` is no longer set on pod template labels, and `checksum/*` annotations only hash ConfigMap/Secret data, so a later chart release alone no longer restarts the pods
+- New headless Service `argocd-application-controller` (matches the v3.6.0 manifests); the application controller additionally mounts the optional `argocd-tls-certs-cm`
+- `argocd-server` ClusterRole gains `update` on `*/finalizers`; `argocd-cm` ignores the `argocd.argoproj.io/refresh-timestamp` and `hydrate-timestamp` annotations on Applications; `ssh.bitbucket.org` added to the default SSH known hosts
+- Redis HA sentinel gets a `postStart` hook (`sentinel reset argocd`) against high sentinel CPU after rolling updates
+- Workloads read additional optional `argocd-cmd-params-cm` keys as env vars (gRPC TXT config, TLS curve preferences, Redis sentinel/key prefix, OTLP sample ratio, controller metrics labels, ApplicationSet workqueue tuning); none of them is set by this chart
+- Argo CD CRDs updated (additive: new fields, changed descriptions only)
+- 📖 See [UPGRADE.md](./UPGRADE.md) for the upgrade procedure
+
 ### 21.2.0
 - Removed default CPU limits from application-controller and repo-server to avoid CPU throttling; set `argo-cd.<component>.resources.limits.cpu` if a limit is wanted
 
