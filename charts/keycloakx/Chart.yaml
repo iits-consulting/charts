@@ -4,8 +4,8 @@ description: Keycloak.X - Open Source Identity and Access Management for Modern 
 dependencies:
   - name: keycloakx
     repository: https://codecentric.github.io/helm-charts
-    version: 7.1.8
+    version: 7.3.0
   - name: common
     repository: https://charts.iits.tech
-    version: 0.3.1
-version: 7.2.0
+    version: 0.4.0
+version: 7.4.0
