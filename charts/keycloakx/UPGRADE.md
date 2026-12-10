@@ -2,6 +2,10 @@
 
 Descriptions on actions needed, when upgrading within our chart defaults to the mentioned verions
 
+## 7.3.2
+
+- No changes needed
+
 ## 7.3.1
 
  - Restart the Keycloak pods after `helm upgrade` (`kubectl rollout restart statefulset/<name>`). The flag is set via the `-env` ConfigMap, which does not trigger a restart on its own.

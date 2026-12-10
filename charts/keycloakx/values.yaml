@@ -13,6 +13,7 @@ keycloakx:
 
   database:
     vendor: ""
+    # remove keycloak admin entries below if ExternalSecret (ESO) is in use
     hostname: ""
     port: ""
     database: ""
@@ -67,36 +68,6 @@ keycloakx:
   serviceMonitor:
     enabled: true
 
-# https://github.com/iits-consulting/charts/tree/main/charts/common
-# Global functionality can be used from the common library chart, e.g. creating External Secrets
-common:
-  externalSecret:
-    enabled: false
-    # -- example setup for pulling keycloak admin + DB credentials from vault
-    # enabled: true
-    # pull:
-    #   enabled: true
-    #   secrets:
-    #     keycloakx-env:
-    #       path: "<path to keycloak admin credentials in secret store>"
-    #       keys:
-    #         - name: KC_BOOTSTRAP_ADMIN_USERNAME
-    #           remoteKey: <remote-key>
-    #         - name: KC_BOOTSTRAP_ADMIN_PASSWORD
-    #           remoteKey: <remote-key>
-    #     keycloakx-database:
-    #       path: "<path to keycloak database credentials in secret store>"
-    #       keys:
-    #         - name: KC_DB_URL_HOST
-    #           remoteKey: <remote-key>
-    #         - name: KC_DB_URL_PORT
-    #           remoteKey: <remote-key>
-    #         - name: KC_DB_URL_DATABASE
-    #           remoteKey: <remote-key>
-    #         - name: KC_DB_USERNAME
-    #           remoteKey: <remote-key>
-    #         - name: KC_DB_PASSWORD
-    #           remoteKey: <remote-key>
 postgresOperator:
   enabled: false
   # Default annotations applied to every Postgres + PostgresUser CR this
@@ -137,3 +108,34 @@ postgresOperator:
 
 grafanaDashboard:
   enabled: false
+
+# https://github.com/iits-consulting/charts/tree/main/charts/common
+# Global functionality can be used from the common library chart, e.g. creating External Secrets
+common:
+  externalSecret:
+    enabled: false
+    # -- example setup for pulling keycloak admin + DB credentials from vault
+    # enabled: true
+    # pull:
+    #   enabled: true
+    #   secrets:
+    #     keycloakx-env:
+    #       path: "<path to keycloak admin credentials in secret store>"
+    #       keys:
+    #         - name: KC_BOOTSTRAP_ADMIN_USERNAME
+    #           remoteKey: <remote-key>
+    #         - name: KC_BOOTSTRAP_ADMIN_PASSWORD
+    #           remoteKey: <remote-key>
+    #     keycloakx-database:
+    #       path: "<path to keycloak database credentials in secret store>"
+    #       keys:
+    #         - name: KC_DB_URL_HOST
+    #           remoteKey: <remote-key>
+    #         - name: KC_DB_URL_PORT
+    #           remoteKey: <remote-key>
+    #         - name: KC_DB_URL_DATABASE
+    #           remoteKey: <remote-key>
+    #         - name: KC_DB_USERNAME
+    #           remoteKey: <remote-key>
+    #         - name: KC_DB_PASSWORD
+    #           remoteKey: <remote-key>
