@@ -22,3 +22,9 @@
 ### Helm ###
 **/requirements.lock
 **/*.tgz
+
+### MacOS ###
+.DS_Store
+
+### Local issue tracker ###
+.scratch/

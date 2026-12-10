@@ -2,6 +2,30 @@
 
 ## Chart Versions
 
+### 3.6.1
+- Revert 3.6.0: no built-in verifyImages entry for the KumoOps Portal Customer Agent (`disallowUnsignedImages.kumoopsAgent`) and no `skipImages` per entry. Same templates and values as 3.5.1, the agent reaches signed-only clusters through the cluster's own vendoring.
+
+### 3.6.0
+- `disallowUnsignedImages.kumoopsAgent` (enabled by default): admits the signed KumoOps Portal Customer Agent with its own key and pull secret, every other entry skips its images
+- `disallowUnsignedImages.imagesAndPublicKeyPairs[].skipImages`: images an entry does not verify (Kyverno `skipImageReferences`), so a second entry can verify them with another key
+
+### 3.5.1
+- Set default policyType for the kyverno-policies to ensure backwards compatibility
+
+### 3.5.0
+
+> [!WARNING]
+> This release contains a change in the default type of the policies in the kyverno-policies
+> Skip this release and use 3.5.1 to keep the backwards compatibility
+
+- Update Kyverno chart to 3.9.1
+- Update Kyverno-policies chart to 3.9.1
+- Update policy-reporter chart to 3.11.0
+
+### 3.4.0
+
+- Add optional TLS secret reference to the Ingress
+
 ### 3.3.0
 - Added common chart lib as dependency chart
 
