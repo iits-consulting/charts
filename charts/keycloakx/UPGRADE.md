@@ -10,7 +10,7 @@ Descriptions on actions needed, when upgrading within our chart defaults to the 
 
 - `allowAdminRoleMapping` on IdP must be explicitly set to `true` so that their mappers can still assign groups that grant administrative roles
 - Keycloak TF provider v5.11.0 or higher must be used to still be able to access realm-management client
-- Backup the Keycloak database, otherwise rollback to Keycloak below 7.4.0 won't be possible
+- Backup the Keycloak database, otherwise a rollback to Keycloak 26.7 / chart < 7.4.0 is not possible
 
 ## 7.3.1
 
