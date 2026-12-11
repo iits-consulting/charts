@@ -1,4 +1,5 @@
 keycloakx:
+  tag: "26.8.2"
   secretEnv:
     KC_BOOTSTRAP_ADMIN_USERNAME: "keycloakAdmin"
     KC_BOOTSTRAP_ADMIN_PASSWORD: "REPLACE_ME"
@@ -13,7 +14,8 @@ keycloakx:
   database:
     vendor: ""
     hostname: ""
-    port: ""
+    # -- (int) Database port, e.g. `5432`. Must be an integer or null: the upstream values schema (>= 7.4.0) rejects strings
+    port: null
     database: ""
     username: ""
     password: ""
@@ -58,6 +60,13 @@ keycloakx:
     - maxSkew: 1
       topologyKey: topology.kubernetes.io/zone
       whenUnsatisfiable: "DoNotSchedule"
+
+  podSecurityContext:
+    seccompProfile:
+      type: RuntimeDefault
+
+  securityContext:
+    allowPrivilegeEscalation: false
 
   serviceMonitor:
     enabled: true
