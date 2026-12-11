@@ -3,15 +3,26 @@
 Descriptions on actions needed, when upgrading within our chart defaults to the mentioned verions
 
 > [!CAUTION]
-> Before you do a chart upgrade that changes the Keycloak app minor or major version, scale the StatefulSet to 0 before upgrading.
-> See [the Keycloakx 'Upgrading' section](https://github.com/codecentric/helm-charts/blob/keycloakx-7.4.0/charts/keycloakx/README.md#upgrading) for details.
+> Always consult [the Keycloakx 'Upgrading' section](https://github.com/codecentric/helm-charts/blob/keycloakx-7.4.0/charts/keycloakx/README.md#upgrading) for details these guides here possibly don't cover.
 
 ## 7.4.0
 
-- `allowAdminRoleMapping` on IdP must be explicitly set to `true` so that their mappers can still assign groups that grant administrative roles
-- Keycloak TF provider v5.11.0 or higher must be used to still be able to access realm-management client
-- Backup the Keycloak database, otherwise a rollback to Keycloak 26.7 / chart < 7.4.0 is not possible
-- The Admin REST API now requires the `kc-admin-api` client scope. Add it to all clients that need touse the Admin API
+### Before
+  1. TF Keycloak provider `>= 5.11.0` (needed for 26.8.2 + `allow_admin_role_mapping`)
+  2. Check overrides:
+     - `keycloakx.database.port`: int or `null`, strings fail schema
+     - `keycloakx.securityContext` / `podSecurityContext`: new defaults (`allowPrivilegeEscalation: false`, `seccompProfile: RuntimeDefault`)
+     - `keycloakx.image.tag`, if overridden → `26.8.2`
+  3. Backup DB
+
+  ### Upgrade
+  4. Scale StatefulSet to 0 (turn off Auto-Sync and Self-Heal accordingly before scaling)
+  5. Upgrade to `7.4.0`, restore replicas
+
+  ### After
+  6. IdP mappers granting admin roles/groups now blocked (default: Azure SSO → `SYSTEM-ADMINISTRATOR`)
+     → set `allow_admin_role_mapping = true` in TF, apply. Not in UI, provider resets to `false`
+  7. Own clients/service accounts calling Admin REST API need `kc-admin-api` scope (else `401`) → assign in TF (`additional_default_scopes`). TF via `admin-cli` already has it
 
 ## 7.3.1
 
