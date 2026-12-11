@@ -3,7 +3,7 @@
 ## Chart Versions
 
 ### 7.4.0
- - Update underlying chart to 7.4.0 (appVersion 26.8.2)
+ - Update underlying chart to 7.4.0 with image tag overwite (appVersion 26.8.2)
  - Explicitly set `allowPrivilegeEscalation` to `false` in `securityContext`
  - Explicitly set `seccompProfile` to `RuntimeDefault`
 
