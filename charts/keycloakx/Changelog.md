@@ -6,6 +6,7 @@
  - Update underlying chart to 7.4.0 with image tag overwite (appVersion 26.8.2)
  - Explicitly set `allowPrivilegeEscalation` to `false` in `securityContext`
  - Explicitly set `seccompProfile` to `RuntimeDefault`
+ - Changed default for `keycloakx.database.port`: changed from `""` to `null` due to stricter upstream chart schema
 
 ### 7.3.1
  - Mitigate CVE-2026-114938 (Java4Shell) by adding `-XX:-UseBASE64Intrinsics` to the default `keycloakx.configMapEnv.JAVA_OPTS_APPEND` (no Keycloak or upstream chart update)
