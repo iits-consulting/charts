@@ -5,6 +5,9 @@ Descriptions on actions needed, when upgrading within our chart defaults to the 
 > [!CAUTION]
 > Always consult [the Keycloakx 'Upgrading' section](https://github.com/codecentric/helm-charts/blob/keycloakx-7.4.0/charts/keycloakx/README.md#upgrading) for details these guides here possibly don't cover.
 
+## 7.4.1
+- No changes needed
+
 ## 7.4.0
 
 ### Before
