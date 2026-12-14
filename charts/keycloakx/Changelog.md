@@ -6,7 +6,7 @@
 - Add common-chart for ESO support
 
 ### 7.4.0
- - Update underlying chart to 7.4.0 with image tag overwite (appVersion 26.8.2)
+ - Update underlying chart to 7.4.0 with image tag overwrite (appVersion 26.8.2)
  - Explicitly set `allowPrivilegeEscalation` to `false` in `securityContext`
  - Explicitly set `seccompProfile` to `RuntimeDefault`
  - Changed default for `keycloakx.database.port`: changed from `""` to `null` due to stricter upstream chart schema

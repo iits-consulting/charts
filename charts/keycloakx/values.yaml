@@ -1,5 +1,7 @@
 keycloakx:
-  tag: "26.8.2"
+  # Upstream chart changed the image in the used tag, therefore overwriting it here
+  image:
+    tag: "26.8.2"
   secretEnv:
     KC_BOOTSTRAP_ADMIN_USERNAME: ""
     KC_BOOTSTRAP_ADMIN_PASSWORD: ""

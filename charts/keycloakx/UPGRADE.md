@@ -18,11 +18,11 @@ Descriptions on actions needed, when upgrading within our chart defaults to the 
      - `keycloakx.image.tag`, if overridden → `26.8.2`
   3. Backup DB
 
-  ### Upgrade
+### Upgrade
   4. Scale StatefulSet to 0 (turn off Auto-Sync and Self-Heal accordingly before scaling)
   5. Upgrade to `7.4.0`, restore replicas
 
-  ### After
+### After
   6. IdP mappers granting admin roles/groups now blocked (default: Azure SSO → `SYSTEM-ADMINISTRATOR`)
      → set `allow_admin_role_mapping = true` in TF, apply. Not in UI, provider resets to `false`
   7. Own clients/service accounts calling Admin REST API need `kc-admin-api` scope (else `401`) → assign in TF (`additional_default_scopes`). TF via `admin-cli` already has it
