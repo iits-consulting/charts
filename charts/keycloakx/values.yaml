@@ -1,5 +1,6 @@
 keycloakx:
-  tag: "26.8.2"
+  image:
+    tag: "26.8.2"
   secretEnv:
     KC_BOOTSTRAP_ADMIN_USERNAME: "keycloakAdmin"
     KC_BOOTSTRAP_ADMIN_PASSWORD: "REPLACE_ME"
