@@ -1,6 +1,6 @@
 # keycloakx
 
-![Version: 7.4.0](https://img.shields.io/badge/Version-7.4.0-informational?style=flat-square) ![AppVersion: 26.8.2](https://img.shields.io/badge/AppVersion-26.8.2-informational?style=flat-square)
+![Version: 7.4.1](https://img.shields.io/badge/Version-7.4.1-informational?style=flat-square) ![AppVersion: 26.8.2](https://img.shields.io/badge/AppVersion-26.8.2-informational?style=flat-square)
 
 Keycloak.X - Open Source Identity and Access Management for Modern Applications and Services
 
@@ -8,6 +8,7 @@ Keycloak.X - Open Source Identity and Access Management for Modern Applications 
 
 | Repository | Name | Version |
 |------------|------|---------|
+| https://charts.iits.tech | common | 0.4.0 |
 | https://codecentric.github.io/helm-charts | keycloakx | 7.4.0 |
 
 ## Values
@@ -45,8 +46,8 @@ Keycloak.X - Open Source Identity and Access Management for Modern Applications 
 | keycloakx.resources.limits.memory | string | `"718Mi"` |  |
 | keycloakx.resources.requests.cpu | string | `"100m"` |  |
 | keycloakx.resources.requests.memory | string | `"718Mi"` |  |
-| keycloakx.secretEnv.KC_BOOTSTRAP_ADMIN_PASSWORD | string | `"REPLACE_ME"` |  |
-| keycloakx.secretEnv.KC_BOOTSTRAP_ADMIN_USERNAME | string | `"keycloakAdmin"` |  |
+| keycloakx.secretEnv.KC_BOOTSTRAP_ADMIN_PASSWORD | string | `""` |  |
+| keycloakx.secretEnv.KC_BOOTSTRAP_ADMIN_USERNAME | string | `""` |  |
 | keycloakx.securityContext.allowPrivilegeEscalation | bool | `false` |  |
 | keycloakx.serviceMonitor.enabled | bool | `true` |  |
 | keycloakx.topologySpreadConstraints | string | `"- maxSkew: 1\n  topologyKey: topology.kubernetes.io/zone\n  whenUnsatisfiable: \"DoNotSchedule\"\n"` |  |
