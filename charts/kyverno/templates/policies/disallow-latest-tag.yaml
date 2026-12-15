@@ -14,14 +14,15 @@ metadata:
     policies.kyverno.io/subject: Pod
     policies.kyverno.io/description: >-
       The `latest` tag is mutable and can lead to unexpected errors if the image changes. Every image of a Pod
-      (containers, initContainers, ephemeralContainers) must specify a tag other than `latest` or a digest.
+      (containers, initContainers, ephemeralContainers) must specify a tag other than `latest` or a digest. Deployments,
+      DaemonSets, StatefulSets, Jobs and CronJobs are checked as well.
 spec:
   validationActions:
     {{- include "kyverno.validationActions" .validationAction | nindent 4 }}
   failurePolicy: {{ include "kyverno.failurePolicy" . }}
   autogen:
     podControllers:
-      controllers: []
+      controllers: [deployments, daemonsets, statefulsets, jobs, cronjobs]
   matchConstraints:
     resourceRules:
       - apiGroups: [""]

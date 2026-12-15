@@ -17,6 +17,7 @@ resources:
   - ../resources/ingresses.yaml
   - ../resources/ingresses-host-edge.yaml
   - ../resources/pods-tags.yaml
+  - ../resources/controllers-tags.yaml
   - ../resources/pods-images.yaml
   - ../resources/pods-structure.yaml
   - ../resources/pods-init.yaml
@@ -96,6 +97,24 @@ results:
       - tag-init-latest
       - tag-ephemeral-missing
       - tag-kube-system-latest
+    result: fail
+  - policy: disallow-latest-tag
+    isValidatingPolicy: true
+    kind: Deployment
+    resources:
+      - tag-deployment-pinned
+    result: pass
+  - policy: disallow-latest-tag
+    isValidatingPolicy: true
+    kind: Deployment
+    resources:
+      - tag-deployment-latest
+    result: fail
+  - policy: disallow-latest-tag
+    isValidatingPolicy: true
+    kind: CronJob
+    resources:
+      - tag-cronjob-init-missing
     result: fail
   - policy: disallow-unspecified-docker-registries
     isValidatingPolicy: true
