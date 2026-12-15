@@ -165,7 +165,7 @@ Deleting a clone by hand does not work, Kyverno recreates it. Change the values 
 | ingress.annotations."traefik.ingress.kubernetes.io/router.entrypoints" | string | `"websecure"` |  |
 | ingress.annotations."traefik.ingress.kubernetes.io/router.middlewares" | string | `"routing-oidc-forward-auth@kubernetescrd, {{ .Release.Namespace }}-strip-prefix-{{ .Release.Name }}@kubernetescrd"` |  |
 | ingress.annotations."traefik.ingress.kubernetes.io/router.tls" | string | `"true"` |  |
-| ingress.enabled | bool | `false` | Expose the policy-reporter UI, requires `host` |
+| ingress.enabled | bool | `true` | Expose the policy-reporter UI, requires `host` |
 | ingress.host | String | `nil` | Required, set the domain you want to serve the UI from |
 | ingress.rules | list | `[{"host":"{{ .Values.ingress.host }}","paths":[{"path":"/policies"},{"path":"/_nuxt"}]}]` | Hosts and paths served by the UI. `host` supports templates |
 | ingress.tls | list | `[{"hosts":["{{ .Values.ingress.host }}"]}]` | TLS entries, each with a list of `hosts` (templates allowed) and an optional `secretName`. `[]` renders no `tls` block |

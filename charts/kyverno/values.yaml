@@ -402,7 +402,7 @@ requireIngressHttps:
 
 ingress:
   # -- Expose the policy-reporter UI, requires `host`
-  enabled: false
+  enabled: true
   annotations:
     traefik.ingress.kubernetes.io/router.entrypoints: websecure
     traefik.ingress.kubernetes.io/router.tls: "true"
