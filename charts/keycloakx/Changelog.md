@@ -2,7 +2,7 @@
 
 ## Chart Versions
 
-## 7.4.1
+### 7.4.1
 - Add common-chart for ESO support
 
 ### 7.4.0
