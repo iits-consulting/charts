@@ -3,8 +3,8 @@ keycloakx:
   image:
     tag: "26.8.2"
   secretEnv:
-    KC_BOOTSTRAP_ADMIN_USERNAME: ""
-    KC_BOOTSTRAP_ADMIN_PASSWORD: ""
+    KC_BOOTSTRAP_ADMIN_USERNAME: "keycloakAdmin"
+    KC_BOOTSTRAP_ADMIN_PASSWORD: "REPLACE_ME"
 
   configMapEnv:
     # -XX:-UseBASE64Intrinsics mitigates CVE-2026-114938 (Java4Shell); temporary change until CVE is fixed in the image
