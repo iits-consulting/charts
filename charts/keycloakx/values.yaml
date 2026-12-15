@@ -15,7 +15,7 @@ keycloakx:
 
   database:
     vendor: ""
-    # remove keycloak admin entries below if ExternalSecret (ESO) is in use
+    # remove keycloak database entries below if ExternalSecret (ESO) is in use for secret keycloakx-database
     hostname: ""
     # -- (int) Database port, e.g. `5432`. Must be an integer or null: the upstream values schema (>= 7.4.0) rejects strings
     port: null
