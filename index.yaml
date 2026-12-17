@@ -5325,6 +5325,23 @@ entries:
     version: 1.0.0
   keycloakx:
   - apiVersion: v2
+    appVersion: 26.8.3
+    created: "2026-12-17T08:20:15.93912783Z"
+    dependencies:
+    - name: keycloakx
+      repository: https://codecentric.github.io/helm-charts
+      version: 7.4.0
+    - name: common
+      repository: https://charts.iits.tech
+      version: 0.4.0
+    description: Keycloak.X - Open Source Identity and Access Management for Modern
+      Applications and Services
+    digest: b21ec06765849d9aed5fae551b8cd85f66d6a57a83efe1c63eb6bd679f271888
+    name: keycloakx
+    urls:
+    - https://github.com/iits-consulting/charts/releases/download/keycloakx-7.4.2/keycloakx-7.4.2.tgz
+    version: 7.4.2
+  - apiVersion: v2
     appVersion: 26.8.2
     created: "2026-12-15T10:17:01.870938531Z"
     dependencies:
@@ -8956,4 +8973,4 @@ entries:
     urls:
     - https://github.com/iits-consulting/charts/releases/download/waf-cert-uploader-0.1.1/waf-cert-uploader-0.1.1.tgz
     version: 0.1.1
-generated: "2026-12-15T10:17:01.871352346Z"
+generated: "2026-12-17T08:20:15.939621333Z"
