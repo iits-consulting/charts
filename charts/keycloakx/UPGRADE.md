@@ -5,6 +5,10 @@ Descriptions on actions needed, when upgrading within our chart defaults to the 
 > [!CAUTION]
 > Always consult [the Keycloakx 'Upgrading' section](https://github.com/codecentric/helm-charts/blob/keycloakx-7.4.0/charts/keycloakx/README.md#upgrading) for details these guides here possibly don't cover.
 
+## 7.4.2
+- If you override `keycloakx.image.tag`, set it to `26.8.3`
+- Keycloak now enforces the SAML `OneTimeUse` condition for brokered logins (replayed assertions are rejected). No action needed unless an external SAML IdP intentionally reuses assertions
+
 ## 7.4.1
 - No changes needed
 
