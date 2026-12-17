@@ -2,6 +2,9 @@
 
 ## Chart Versions
 
+### 7.4.2
+ - Update Keycloak image tag to 26.8.3 (security and bugfix release; upstream chart unchanged at 7.4.0)
+
 ### 7.4.1
 - Add common-chart for ESO support
 
