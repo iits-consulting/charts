@@ -1,0 +1,6 @@
+# Tools for iits-sbx sandboxes (MISE_ENV=sbx). helm matches HELM_VERSION in .github/workflows/check_charts.yaml.
+[tools]
+helm = "3.22.0"
+kubeconform = "0.8.0"
+helm-docs = "1.14.2"
+trivy = "latest"
