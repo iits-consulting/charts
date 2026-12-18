@@ -2,6 +2,9 @@ argo-cd:
   fullnameOverride: "argocd"
 
   global:
+    image:
+      # -- Pinned above the argo-cd chart's v3.6.6 for GHSA-32j2-vqvw-hj3m and GHSA-43vj-mr2c-f2gw; drop once the chart ships >= v3.6.7
+      tag: "v3.6.7"
     logging:
       format: "json"
       level: "warn"
@@ -23,10 +26,6 @@ argo-cd:
         cpu: 500m
         memory: 1024Mi
         ephemeral-storage: 50Mi
-      limits:
-        cpu: 750m
-        memory: 1536Mi
-        ephemeral-storage: 2Gi
     metrics:
       enabled: true
       serviceMonitor:
@@ -56,10 +55,6 @@ argo-cd:
         cpu: 500m
         memory: 512Mi
         ephemeral-storage: 50Mi
-      limits:
-        cpu: 750m
-        memory: 768Mi
-        ephemeral-storage: 2Gi
     metrics:
       enabled: true
       serviceMonitor:

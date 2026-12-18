@@ -2,6 +2,21 @@
 
 ## Chart Versions
 
+### 7.4.2
+ - Update Keycloak image tag to 26.8.3 (security and bugfix release; upstream chart unchanged at 7.4.0)
+
+### 7.4.1
+- Add common-chart for ESO support
+
+### 7.4.0
+ - Update underlying chart to 7.4.0 with image tag overwrite (appVersion 26.8.2)
+ - Explicitly set `allowPrivilegeEscalation` to `false` in `securityContext`
+ - Explicitly set `seccompProfile` to `RuntimeDefault`
+ - Changed default for `keycloakx.database.port`: changed from `""` to `null` due to stricter upstream chart schema
+
+### 7.3.1
+ - Mitigate CVE-2026-114938 (Java4Shell) by adding `-XX:-UseBASE64Intrinsics` to the default `keycloakx.configMapEnv.JAVA_OPTS_APPEND` (no Keycloak or upstream chart update)
+
 ### 7.3.0-add-dashboard
  - Add Grafana dashboard, enabled via `.Values.grafanaDashboard.enabled` (disabled by default)
  - Update used upstream chart to 7.2.0 (appVersion 26.6.2)
