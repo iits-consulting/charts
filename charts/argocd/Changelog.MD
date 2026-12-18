@@ -2,6 +2,11 @@
 
 ## Chart Versions
 
+### 21.3.1
+- Bump `argo-cd` chart 10.20.2 → 10.20.12 and AppVersion to 3.6.7 (Argo CD v3.6.3 → v3.6.7)
+- Argo CD image pinned to v3.6.7 via `argo-cd.global.image.tag` (chart 10.20.12 ships v3.6.6); fixes the critical advisories GHSA-32j2-vqvw-hj3m and GHSA-43vj-mr2c-f2gw
+- 📖 See [UPGRADE.md](./UPGRADE.md#upgrade-to-version-2131) for the upgrade procedure
+
 ### 21.3.0
 - Bump `argo-cd` chart 10.3.3 → 10.20.2 and AppVersion to 3.6.3 (Argo CD v3.5.1 → v3.6.3)
 - Helm release names (`spec.source.helm.releaseName`) are passed to Helm literally; manifest generation fails for an Application whose release name is not a valid Helm release name or uses template syntax

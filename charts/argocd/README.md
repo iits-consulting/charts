@@ -1,6 +1,6 @@
 # argocd
 
-![Version: 21.3.0](https://img.shields.io/badge/Version-21.3.0-informational?style=flat-square) ![AppVersion: 3.6.3](https://img.shields.io/badge/AppVersion-3.6.3-informational?style=flat-square)
+![Version: 21.3.1](https://img.shields.io/badge/Version-21.3.1-informational?style=flat-square) ![AppVersion: 3.6.7](https://img.shields.io/badge/AppVersion-3.6.7-informational?style=flat-square)
 
 This chart is used to bootstrap a Kubernetes cluster with `argocd`.
 You can use this chart to deploy `argocd` through tools like `terraform`.
@@ -14,7 +14,7 @@ resource "helm_release" "argocd" {
   name                  = "argocd"
   repository            = "https://charts.iits.tech"
   chart                 = "argocd"
-  version               = "21.3.0"
+  version               = "21.3.1"
   namespace             = "argocd"
   create_namespace      = true
   wait                  = true
@@ -30,7 +30,7 @@ resource "helm_release" "argocd" {
 
 | Repository | Name | Version |
 |------------|------|---------|
-| https://argoproj.github.io/argo-helm | argo-cd | 10.20.2 |
+| https://argoproj.github.io/argo-helm | argo-cd | 10.20.12 |
 
 ## Values
 
@@ -61,6 +61,7 @@ resource "helm_release" "argocd" {
 | argo-cd.dex.enabled | bool | `false` |  |
 | argo-cd.fullnameOverride | string | `"argocd"` |  |
 | argo-cd.global.domain | string | `"REPLACE_THIS/argocd"` |  |
+| argo-cd.global.image.tag | string | `"v3.6.7"` | Pinned above the argo-cd chart's v3.6.6 for GHSA-32j2-vqvw-hj3m and GHSA-43vj-mr2c-f2gw; drop once the chart ships >= v3.6.7 |
 | argo-cd.global.logging.format | string | `"json"` |  |
 | argo-cd.global.logging.level | string | `"warn"` |  |
 | argo-cd.global.networkPolicy.create | bool | `false` |  |
