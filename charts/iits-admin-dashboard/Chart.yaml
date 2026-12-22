@@ -1,7 +1,7 @@
 apiVersion: v2
 name: iits-admin-dashboard
-version: 1.8.0
-appVersion: 2.1.0
+version: 1.9.0
+appVersion: 2.6.0
 description: |
   This chart deploys a super simple webserver that provides a simple website containing links to a set
   of dashboards that are usually deployed in our infrastructure setup as well as some nifty external
@@ -13,7 +13,7 @@ description: |
   iits-admin-dashboard:
     namespace: admin
     repoURL: "https://charts.iits.tech"
-    targetRevision: "1.8.0"
+    targetRevision: "1.9.0"
     parameters:
       ingress.host: "REPLACE_ME"
   ```

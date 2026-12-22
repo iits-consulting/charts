@@ -138,6 +138,12 @@ deployment:
   replicaCount: 2
   onePodForEachNode: false
 
+  image:
+    repository: "lipanski/docker-static-website"
+    # -- Defaults to the chart's appVersion
+    tag: ""
+    pullPolicy: "IfNotPresent"
+
   imagePullSecrets: [ ]
 
   annotations:
