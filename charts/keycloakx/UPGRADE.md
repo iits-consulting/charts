@@ -3,7 +3,12 @@
 Descriptions on actions needed, when upgrading within our chart defaults to the mentioned verions
 
 > [!CAUTION]
-> Always consult [the Keycloakx 'Upgrading' section](https://github.com/codecentric/helm-charts/blob/keycloakx-7.4.0/charts/keycloakx/README.md#upgrading) for details these guides here possibly don't cover.
+> Always consult [the Keycloakx 'Upgrading' section](https://github.com/codecentric/helm-charts/blob/keycloakx-7.4.1/charts/keycloakx/README.md#upgrading) for details these guides here possibly don't cover.
+
+## 7.4.3
+- If you override `keycloakx.image.tag`, set it to `26.8.4`
+- If you override `keycloakx.startupProbe`, consider pointing it to `/health/started` (new upstream default)
+- If you set `keycloakx.metrics.enabled: false`: a readiness probe (`/health/ready`) is now always rendered. Make sure the health endpoint is reachable (`keycloakx.health.enabled`)
 
 ## 7.4.2
 - If you override `keycloakx.image.tag`, set it to `26.8.3`
