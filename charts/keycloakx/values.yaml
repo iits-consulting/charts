@@ -1,7 +1,7 @@
 keycloakx:
-  # Upstream chart changed the image in the used tag, therefore overwriting it here
+  # Pinned ahead of the upstream chart appVersion (26.8.3)
   image:
-    tag: "26.8.3"
+    tag: "26.8.4"
   secretEnv:
     KC_BOOTSTRAP_ADMIN_USERNAME: "keycloakAdmin"
     KC_BOOTSTRAP_ADMIN_PASSWORD: "REPLACE_ME"

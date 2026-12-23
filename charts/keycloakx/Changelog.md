@@ -2,6 +2,11 @@
 
 ## Chart Versions
 
+### 7.4.3
+ - Update underlying chart to 7.4.1 (appVersion 26.8.3)
+ - Update Keycloak image tag to 26.8.4 (security and bugfix release), still pinned ahead of the upstream chart appVersion
+ - Startup probe path changes from `/health` to `/health/started` (upstream chart default)
+
 ### 7.4.2
  - Update Keycloak image tag to 26.8.3 (security and bugfix release; upstream chart unchanged at 7.4.0)
 
