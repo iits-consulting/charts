@@ -28,3 +28,6 @@
 
 ### Local issue tracker ###
 .scratch/
+
+### iits-sbx personal settings ###
+.iits-sbx.local.yaml

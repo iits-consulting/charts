@@ -1,0 +1,6 @@
+# Project settings for iits-sbx, git-tracked: what every member's sandbox gets.
+# Kits come from the iits-sbx plugin; reference them as ${{ env.args.kits }}/<kit>.
+# Tools for the sandbox go into mise.sbx.toml, plugins into .claude/settings.json.
+kits:
+  - ${{ env.args.kits }}/mise
+  - ${{ env.args.kits }}/github
