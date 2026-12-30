@@ -2,6 +2,11 @@
 
 ## Chart Versions
 
+### 21.3.2
+- Bump `argo-cd` chart 10.20.12 → 10.20.15 (Argo CD stays at v3.6.7)
+- Removed the `argo-cd.global.image.tag` pin; the image tag now follows the `argo-cd` chart, which ships v3.6.7
+- 📖 See [UPGRADE.md](./UPGRADE.md#upgrade-to-version-2132) for the upgrade procedure
+
 ### 21.3.1
 - Bump `argo-cd` chart 10.20.2 → 10.20.12 and AppVersion to 3.6.7 (Argo CD v3.6.3 → v3.6.7)
 - Argo CD image pinned to v3.6.7 via `argo-cd.global.image.tag` (chart 10.20.12 ships v3.6.6); fixes the critical advisories GHSA-32j2-vqvw-hj3m and GHSA-43vj-mr2c-f2gw
