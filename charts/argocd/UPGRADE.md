@@ -1,3 +1,50 @@
+# Upgrade to Version 21.3.2
+
+Bumps the `argo-cd` chart 10.20.12 → 10.20.15; Argo CD stays at v3.6.7. No intermediate versions
+need to be installed. Coming from a version before 21.3.1, do the
+[21.3.1 steps](#upgrade-to-version-2131) first (and the [21.3.0 steps](#upgrade-to-version-2130)
+if coming from before 21.3.0).
+
+## Risk summary
+
+| Area | Severity | Action |
+|---|---|---|
+| Image tag no longer pinned by this chart | low | Only if you set `argo-cd.global.image.tag` yourself: check it, see [step 1](#1-check-your-own-image-tag-override) |
+| Argo CD version, pod templates of the Argo CD and Redis workloads | none | No action needed: unchanged with the default values, no pod restart expected |
+| Selectors, CRDs, `redis-ha` subchart | none | No action needed: unchanged |
+| `redis_exporter` v1.101.1, `argocd-extension-installer` v1.1.1 | none | No action needed: disabled in this chart. If you enabled them, mirror the new images and expect the affected pods to restart |
+
+## Pre-flight checklist
+
+* [ ] Own `argo-cd.global.image.tag` override (if any) is removed or not older than `v3.6.7` ([step 1](#1-check-your-own-image-tag-override))
+* [ ] All Applications are `Synced`/`Healthy` before the upgrade
+
+## 1. Check your own image tag override
+
+An `argo-cd.global.image.tag` in your own values still takes precedence over the chart.
+
+**Action:** remove the override, or make sure it is not older than `v3.6.7`. None if you do not set it.
+
+## 2. Roll out chart 21.3.2
+
+Set the `helm_release` (or `targetRevision`) of `argocd` to `21.3.2` and apply.
+
+**Action:** apply, then wait until all pods in the `argocd` namespace are `Ready`.
+
+## Post-upgrade verification
+
+* [ ] The pods run `quay.io/argoproj/argocd:v3.6.7`
+* [ ] All Applications are `Synced`/`Healthy`
+
+## Rollback
+
+Set the chart version back to `21.3.1`. It runs the same Argo CD version.
+
+## References
+
+* [argo-cd chart 10.20.15](https://github.com/argoproj/argo-helm/releases/tag/argo-cd-10.20.15)
+* [Argo CD v3.6.7](https://github.com/argoproj/argo-cd/releases/tag/v3.6.7)
+
 # Upgrade to Version 21.3.1
 
 Bumps the `argo-cd` chart 10.20.2 → 10.20.12 and Argo CD v3.6.3 → v3.6.7. The `argo-cd` chart
